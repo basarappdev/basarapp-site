@@ -29,7 +29,7 @@ h1 span{background:linear-gradient(transparent 55%,var(--lime) 55%)}
 .done{display:flex;gap:12px;align-items:center;background:var(--okbg);color:var(--ok);border-radius:14px;padding:14px 16px;font-weight:700}
 .done b{font-size:22px}
 .pdf{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;text-decoration:none;color:var(--ink);font-weight:600}
-.pdf::after{content:"İndir ↓";font-size:14px;font-weight:800;background:var(--lime);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.pdf::after{content:"Aç ↗";font-size:14px;font-weight:800;background:var(--lime);border-radius:8px;padding:6px 10px;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:9px 14px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
@@ -71,7 +71,7 @@ textarea{min-height:80px;resize:vertical}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { getFirestore, doc, collection, addDoc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDxJnO7s-SZRx36U-nGmhQdqmhA621t-Fc",
@@ -93,8 +93,11 @@ k = k.replace(/[^a-z0-9]/gi, "").slice(0, 40);
 let ogr = null, ayar = null, kayit = null, haber = null, geri = null;
 const st = { kamplar: new Set(), kimin: "ogrenci", puan: 0, izin: "" };
 
-function render() {
+function render(zorla) {
   if (!ogr || !ayar) return;
+  const a = document.activeElement;
+  if (!zorla && a && /INPUT|TEXTAREA/.test(a.tagName) && $("app").contains(a)) { clearTimeout(render.t); render.t = setTimeout(() => render(), 1500); return; }
+  oku();
   const sid = ayar.seans || "";
   const seans = (ayar.seanslar || []).find(s => s.id === sid);
   const bugunVar = seans && (ogr.gun === "iki" || ogr.gun === seans.gun);
@@ -122,7 +125,7 @@ function render() {
   if (seans) {
     h += `<div class="card"><h2>Ders notları</h2>`;
     h += pdfler.length ? pdfler.map(p => `<a class="pdf" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.ad)}</a>`).join("")
-                       : `<p style="margin:0">Bölümler bittikçe notlar burada açılacak.</p>`;
+                       : `<p style="margin:0">Ders ilerledikçe notlar burada açılacak.</p>`;
     h += `</div>`;
   }
   // 4) WhatsApp kanalı
@@ -167,6 +170,12 @@ function render() {
   if (ayar.basarKodu && geri) h += `<p>Teşekkür hediyemiz, uygulamada kullanabileceğin indirim kodu:</p><div class="code">${esc(ayar.basarKodu)}</div>`;
   else if (ayar.basarKodu && seans && ayar.geriAcik) h += `<p>Yukarıdan geri bildirim gönderince sana özel indirim kodu burada açılır.</p>`;
   h += `<a class="btn lime" href="https://basarapp.com/indir" target="_blank" rel="noopener">Başar!'ı indir</a></div>`;
+
+  // 8) Hocaya mesaj (her zaman açık)
+  h += `<div class="card"><h2>Tunç Hoca'ya mesaj bırak</h2><p>Soru, istek ya da aklındaki herhangi bir şey. Mesajını yalnız Tunç Hoca görür.</p>
+    ${st.mesajOk ? `<div class="done" style="margin-bottom:10px"><b>✓</b><div>Mesajın iletildi. İstersen bir tane daha yazabilirsin.</div></div>` : ""}
+    <textarea id="mesaj" maxlength="1000" placeholder="Mesajını yaz…">${esc(st.mesaj || "")}</textarea>
+    <button class="btn" id="bMesaj" style="margin-top:10px">Gönder</button><div class="err" id="eMesaj"></div></div>`;
   $("app").innerHTML = h;
 }
 
@@ -174,6 +183,7 @@ function oku() { // formdaki değerleri yeniden çizimden önce sakla
   if ($("tel")) st.tel = $("tel").value;
   if ($("izin")) st.izinCk = $("izin").checked;
   if ($("yorum")) st.yorum = $("yorum").value;
+  if ($("mesaj")) st.mesaj = $("mesaj").value;
 }
 
 $("app").addEventListener("click", async e => {
@@ -185,11 +195,11 @@ $("app").addEventListener("click", async e => {
       await setDoc(doc(db, "seans", sid, "kayit", k), { geldi: serverTimestamp(), zarf: false }); }
     else if (b.id === "bZarf") { b.disabled = true;
       await updateDoc(doc(db, "seans", sid, "kayit", k), { zarf: true, zarfZaman: serverTimestamp() }); }
-    else if (b.closest("#kamplar")) { const v = b.dataset.v; st.kamplar.has(v) ? st.kamplar.delete(v) : st.kamplar.add(v); render(); }
-    else if (b.closest("#kimin")) { st.kimin = b.dataset.v; render(); }
-    else if (b.closest("#stars")) { st.puan = +b.dataset.v; render(); }
-    else if (b.closest("#izin2")) { st.izin = b.dataset.v; render(); }
-    else if (b.id === "bDuzenle") { st.duzenle = true; st.kamplar = new Set(haber.kamplar || []); st.kimin = haber.kimin || "ogrenci"; st.tel = haber.tel; st.izinCk = true; render(); }
+    else if (b.closest("#kamplar")) { const v = b.dataset.v; st.kamplar.has(v) ? st.kamplar.delete(v) : st.kamplar.add(v); render(true); }
+    else if (b.closest("#kimin")) { st.kimin = b.dataset.v; render(true); }
+    else if (b.closest("#stars")) { st.puan = +b.dataset.v; render(true); }
+    else if (b.closest("#izin2")) { st.izin = b.dataset.v; render(true); }
+    else if (b.id === "bDuzenle") { st.duzenle = true; st.kamplar = new Set(haber.kamplar || []); st.kimin = haber.kimin || "ogrenci"; st.tel = haber.tel; st.izinCk = true; render(true); }
     else if (b.id === "bHaber") {
       const tel = (st.tel || "").replace(/[^\d+]/g, "");
       if (!st.kamplar.size) return void ($("eHaber").textContent = "En az bir kamp seç.");
@@ -198,6 +208,13 @@ $("app").addEventListener("click", async e => {
       b.disabled = true; b.textContent = "Kaydediliyor…";
       await setDoc(doc(db, "haber", k), { kamplar: [...st.kamplar], tel, kimin: st.kimin, izin: true, zaman: serverTimestamp() });
       st.duzenle = false;
+    }
+    else if (b.id === "bMesaj") {
+      const metin = (st.mesaj || "").trim();
+      if (!metin) return void ($("eMesaj").textContent = "Önce mesajını yaz.");
+      b.disabled = true; b.textContent = "Gönderiliyor…";
+      await addDoc(collection(db, "mesaj"), { k, metin: metin.slice(0, 1000), zaman: serverTimestamp() });
+      st.mesaj = ""; st.mesajOk = true; render(true);
     }
     else if (b.id === "bGeri") {
       if (!st.puan) return void ($("eGeri").textContent = "Önce yıldızla puan ver.");
