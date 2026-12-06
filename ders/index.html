@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ders · Tunç Kurt Matematik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12203a;--mute:#5d6b80;--line:#e3e6ea;--lime:#dbff00;--paper:#f6f6f1;--card:#fff;--ok:#1f8a4c;--okbg:#e3f6ea;--wa:#1fa855}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(#e9e9e3 1px,transparent 1px),linear-gradient(90deg,#e9e9e3 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
+.w{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.top{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--mute);text-transform:uppercase}
+h1{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.02em;margin:6px 0 2px}
+h1 span{background:linear-gradient(transparent 55%,var(--lime) 55%)}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(18,32,58,.05)}
+.card h2{font-size:18px;margin:0 0 4px;font-weight:800}
+.card p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:800 17px Inter,sans-serif;cursor:pointer;text-align:center;text-decoration:none;background:var(--ink);color:var(--lime)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ghost{background:#eef0f3;color:var(--ink)}
+.btn:disabled{opacity:.6;cursor:default}
+.done{display:flex;gap:12px;align-items:center;background:var(--okbg);color:var(--ok);border-radius:14px;padding:14px 16px;font-weight:700}
+.done b{font-size:22px}
+.pdf{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;text-decoration:none;color:var(--ink);font-weight:600}
+.pdf::after{content:"İndir ↓";font-size:14px;font-weight:800;background:var(--lime);border-radius:8px;padding:6px 10px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:9px 14px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 6px}
+input[type=tel],textarea{width:100%;font:16px Inter,sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:13px;color:var(--ink);background:#fff}
+textarea{min-height:80px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:14px 0;font-weight:500}
+.ck input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
+.stars{display:flex;gap:6px;margin-bottom:10px}
+.stars button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-size:24px;cursor:pointer;filter:grayscale(1);opacity:.5}
+.stars button.on{filter:none;opacity:1;border-color:var(--ink)}
+.code{font:900 26px Inter,sans-serif;letter-spacing:.06em;text-align:center;border:2px dashed var(--ink);border-radius:14px;padding:14px;background:var(--lime);margin:8px 0 12px;user-select:all}
+.basar{padding:0;overflow:hidden}
+.basar .ban{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;background:#0d2a4a}
+.basar .bi{display:flex;gap:12px;align-items:center;padding:16px 18px 6px}
+.basar .bi img{border-radius:12px;flex:none}
+.basar .bi h2{margin:0}
+.basar .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 18px 14px}
+.basar .shots img{width:100%;aspect-ratio:540/1169;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#eef0f3}
+.basar>p,.basar>.code,.basar>.btn{margin-left:18px;margin-right:18px;width:auto}
+.basar>.btn{margin-bottom:18px}
+.err{color:#c2410c;font-size:14px;font-weight:600;margin-top:8px}
+.msg{text-align:center;padding:60px 10px;color:var(--mute)}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin-top:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top" id="topline">Tunç Kurt Matematik</div>
+  <h1 id="hello">Merhaba</h1>
+  <p class="sub" id="seansAd"></p>
+  <div id="app"><p class="msg">Yükleniyor…</p></div>
+  <div class="foot">Tunç Kurt Matematik · Bu sayfa sana özel, linki kimseyle paylaşma.</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDxJnO7s-SZRx36U-nGmhQdqmhA621t-Fc",
+  authDomain: "tkm-ders.firebaseapp.com",
+  projectId: "tkm-ders",
+  appId: "1:915656858926:web:4cb7f56b2fdd4d1c4daebf"
+});
+const db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const saat = t => t?.toDate ? t.toDate().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}) : "";
+const safeUrl = u => /^https:\/\//.test(u || "") ? u : "";
+
+// Kişisel kod: QR'daki ?k= değeri; bir kez açılınca telefonda hatırlanır (Pazar günü zarf olmadan da açılsın diye).
+let k = new URLSearchParams(location.search).get("k") || "";
+try { if (k) localStorage.setItem("tkm_k", k); else k = localStorage.getItem("tkm_k") || ""; } catch (e) {}
+k = k.replace(/[^a-z0-9]/gi, "").slice(0, 40);
+
+let ogr = null, ayar = null, kayit = null, haber = null, geri = null;
+const st = { kamplar: new Set(), kimin: "ogrenci", puan: 0, izin: "" };
+
+function render() {
+  if (!ogr || !ayar) return;
+  const sid = ayar.seans || "";
+  const seans = (ayar.seanslar || []).find(s => s.id === sid);
+  const bugunVar = seans && (ogr.gun === "iki" || ogr.gun === seans.gun);
+  $("hello").innerHTML = "Merhaba <span>" + esc(ogr.ad.split(" ")[0]) + "</span>";
+  $("seansAd").textContent = seans ? seans.ad : "Şu an açık bir ders yok.";
+  const zarfVar = seans && (seans.gun === "cmt" ? ogr.gun !== "paz" : ogr.gun === "paz");
+  let h = "";
+
+  // 1) Yoklama
+  if (seans) {
+    h += `<div class="card"><h2>Yoklama</h2>`;
+    if (kayit?.geldi) h += `<div class="done"><b>✓</b><div>Geldin olarak kaydedildin<br><span style="font-weight:500">Giriş saati ${saat(kayit.geldi)}</span></div></div>`;
+    else h += `<p>${bugunVar ? "Sınıfa girince bas." : "Bu derse kaydın görünmüyor; yine de geldiysen bas, Tunç Hoca görecek."}</p><button class="btn lime" id="bGeldi">Derse geldim</button>`;
+    h += `</div>`;
+  }
+  // 2) Zarf
+  if (seans && zarfVar && kayit?.geldi) {
+    h += `<div class="card"><h2>Ücret zarfı</h2>`;
+    if (kayit.zarf) h += `<div class="done"><b>✓</b><div>Ücreti zarfa koydum dedin<br><span style="font-weight:500">${saat(kayit.zarfZaman)}</span></div></div>`;
+    else h += `<p>Kalan ücreti zarfa koyup kutuya bıraktıysan bas.</p><button class="btn" id="bZarf">Ücreti zarfa koydum</button>`;
+    h += `</div>`;
+  }
+  // 3) PDF'ler
+  const pdfler = (ayar.pdfler || []).filter(p => p.acik && safeUrl(p.url));
+  if (seans) {
+    h += `<div class="card"><h2>Ders notları</h2>`;
+    h += pdfler.length ? pdfler.map(p => `<a class="pdf" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.ad)}</a>`).join("")
+                       : `<p style="margin:0">Bölümler bittikçe notlar burada açılacak.</p>`;
+    h += `</div>`;
+  }
+  // 4) WhatsApp kanalı
+  if (safeUrl(ayar.waKanal)) h += `<div class="card"><h2>Duyurular</h2><p>Ders saatleri, yeni kamplar ve çözümlü PDF duyuruları WhatsApp kanalımızda.</p><a class="btn wa" href="${esc(safeUrl(ayar.waKanal))}" target="_blank" rel="noopener">WhatsApp kanalına katıl</a></div>`;
+
+  // 5) Gelecek kamplar
+  h += `<div class="card"><h2>Yeni kamplardan haberdar ol</h2>`;
+  if (haber && !st.duzenle) {
+    h += `<div class="done"><b>✓</b><div>Listedesin: ${esc((haber.kamplar || []).join(", "))}<br><span style="font-weight:500">Kamp açılınca ${esc(haber.tel)} numarasına haber verilecek.</span></div></div>
+          <button class="btn ghost" id="bDuzenle" style="margin-top:10px">Değiştir</button>`;
+  } else {
+    h += `<p>Hangi kamplar açılırsa katılmak istersin? Birden fazla seçebilirsin.</p>
+      <div class="chips" id="kamplar">${(ayar.kamplar || []).map(x => `<button class="chip" data-v="${esc(x)}" aria-pressed="${st.kamplar.has(x)}">${esc(x)}</button>`).join("")}</div>
+      <label>Haber verilecek numara</label>
+      <div class="seg" id="kimin"><button data-v="ogrenci" aria-pressed="${st.kimin === "ogrenci"}">Benim numaram</button><button data-v="veli" aria-pressed="${st.kimin === "veli"}">Velimin numarası</button></div>
+      <input type="tel" id="tel" inputmode="tel" placeholder="05xx xxx xx xx" style="margin-top:8px" value="${esc(st.tel || "")}">
+      <label class="ck"><input type="checkbox" id="izin" ${st.izinCk ? "checked" : ""}>Tunç Kurt Matematik'in yeni ders ve kamp duyurularını bu numaraya WhatsApp veya SMS ile almayı kabul ediyorum. İstediğim zaman “artık gönderme” yazarak vazgeçebilirim.</label>
+      <button class="btn" id="bHaber">Bana haber verin</button><div class="err" id="eHaber"></div>`;
+  }
+  h += `</div>`;
+
+  // 6) Geri bildirim + Başar kodu
+  if (seans && ayar.geriAcik) {
+    h += `<div class="card"><h2>Dersi nasıl buldun?</h2>`;
+    if (geri) {
+      h += `<div class="done"><b>✓</b><div>Teşekkürler! Geri bildirimin alındı.</div></div>`;
+    } else {
+      h += `<p>1 dakikanı alır.${ayar.basarKodu ? " Gönderince Başar! uygulaması için indirim kodu açılır." : ""}</p>
+        <div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button data-v="${n}" class="${st.puan >= n ? "on" : ""}" aria-label="${n} yıldız">⭐</button>`).join("")}</div>
+        <textarea id="yorum" maxlength="1000" placeholder="En çok ne işine yaradı, neyi değiştirelim? (isteğe bağlı)">${esc(st.yorum || "")}</textarea>
+        <label>Yorumunu duyurularımızda paylaşabilir miyiz?</label>
+        <div class="seg" id="izin2" style="grid-template-columns:1fr 1fr 1fr"><button data-v="adla" aria-pressed="${st.izin === "adla"}">Adımla</button><button data-v="adsiz" aria-pressed="${st.izin === "adsiz"}">Adsız</button><button data-v="hayir" aria-pressed="${st.izin === "hayir"}">Hayır</button></div>
+        <button class="btn" id="bGeri" style="margin-top:14px">Gönder</button><div class="err" id="eGeri"></div>`;
+    }
+    h += `</div>`;
+  }
+
+  // 7) Başar! tanıtımı (+ geri bildirimden sonra indirim kodu)
+  h += `<div class="card basar"><img class="ban" src="/paylas.jpg" alt="Başar! adası">
+    <div class="bi"><img src="/icon-192.png" alt="" width="48" height="48"><div><h2>Başar!</h2><p style="margin:0">Odaklan, adan büyüsün. Ders çalıştıkça kendi adanı kur.</p></div></div>
+    <div class="shots"><img src="/ek-odak-iskele_tr.jpg" alt="Odak ekranı" loading="lazy"><img src="/ek-gorev_tr.jpg" alt="Görev kitapçığı" loading="lazy"><img src="/ek-istat_tr.jpg" alt="Haftalık istatistik" loading="lazy"></div>`;
+  if (ayar.basarKodu && geri) h += `<p>Teşekkür hediyemiz, uygulamada kullanabileceğin indirim kodu:</p><div class="code">${esc(ayar.basarKodu)}</div>`;
+  else if (ayar.basarKodu && seans && ayar.geriAcik) h += `<p>Yukarıdan geri bildirim gönderince sana özel indirim kodu burada açılır.</p>`;
+  h += `<a class="btn lime" href="https://basarapp.com/indir" target="_blank" rel="noopener">Başar!'ı indir</a></div>`;
+  $("app").innerHTML = h;
+}
+
+function oku() { // formdaki değerleri yeniden çizimden önce sakla
+  if ($("tel")) st.tel = $("tel").value;
+  if ($("izin")) st.izinCk = $("izin").checked;
+  if ($("yorum")) st.yorum = $("yorum").value;
+}
+
+$("app").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  oku();
+  const sid = ayar.seans;
+  try {
+    if (b.id === "bGeldi") { b.disabled = true; b.textContent = "Kaydediliyor…";
+      await setDoc(doc(db, "seans", sid, "kayit", k), { geldi: serverTimestamp(), zarf: false }); }
+    else if (b.id === "bZarf") { b.disabled = true;
+      await updateDoc(doc(db, "seans", sid, "kayit", k), { zarf: true, zarfZaman: serverTimestamp() }); }
+    else if (b.closest("#kamplar")) { const v = b.dataset.v; st.kamplar.has(v) ? st.kamplar.delete(v) : st.kamplar.add(v); render(); }
+    else if (b.closest("#kimin")) { st.kimin = b.dataset.v; render(); }
+    else if (b.closest("#stars")) { st.puan = +b.dataset.v; render(); }
+    else if (b.closest("#izin2")) { st.izin = b.dataset.v; render(); }
+    else if (b.id === "bDuzenle") { st.duzenle = true; st.kamplar = new Set(haber.kamplar || []); st.kimin = haber.kimin || "ogrenci"; st.tel = haber.tel; st.izinCk = true; render(); }
+    else if (b.id === "bHaber") {
+      const tel = (st.tel || "").replace(/[^\d+]/g, "");
+      if (!st.kamplar.size) return void ($("eHaber").textContent = "En az bir kamp seç.");
+      if (tel.replace(/\D/g, "").length < 10) return void ($("eHaber").textContent = "Numarayı eksiksiz yaz.");
+      if (!st.izinCk) return void ($("eHaber").textContent = "Haber verebilmemiz için onay kutusunu işaretle.");
+      b.disabled = true; b.textContent = "Kaydediliyor…";
+      await setDoc(doc(db, "haber", k), { kamplar: [...st.kamplar], tel, kimin: st.kimin, izin: true, zaman: serverTimestamp() });
+      st.duzenle = false;
+    }
+    else if (b.id === "bGeri") {
+      if (!st.puan) return void ($("eGeri").textContent = "Önce yıldızla puan ver.");
+      b.disabled = true; b.textContent = "Gönderiliyor…";
+      await setDoc(doc(db, "geri", sid + "_" + k), { seans: sid, k, puan: st.puan, yorum: (st.yorum || "").slice(0, 1000), izin: st.izin || "hayir", zaman: serverTimestamp() });
+    }
+  } catch (err) {
+    b.disabled = false; b.textContent = "Olmadı, tekrar dene";
+    console.error(err);
+  }
+});
+
+(async () => {
+  if (!k) { $("app").innerHTML = `<p class="msg">Bu sayfa zarfının üzerindeki QR ile açılıyor.<br>Lütfen QR'ı telefon kamerasıyla okut.</p>`; return; }
+  try {
+    const o = await getDoc(doc(db, "ogrenci", k));
+    if (!o.exists()) { $("app").innerHTML = `<p class="msg">Bu QR tanınmadı. Tunç Hoca'ya göster.</p>`; return; }
+    ogr = o.data();
+  } catch (e) { $("app").innerHTML = `<p class="msg">Bağlantı kurulamadı. İnterneti kontrol edip sayfayı yenile.</p>`; return; }
+  onSnapshot(doc(db, "ayar", "site"), s => {
+    const yeni = s.data() || {}; const eski = ayar?.seans; ayar = yeni;
+    if (eski !== ayar.seans) baglaSeans();
+    render();
+  });
+  onSnapshot(doc(db, "haber", k), s => { haber = s.exists() ? s.data() : null; render(); }, () => {});
+})();
+
+let kesSeans = null, kesGeri = null;
+function baglaSeans() {
+  kesSeans?.(); kesGeri?.(); kayit = null; geri = null;
+  if (!ayar.seans) return;
+  kesSeans = onSnapshot(doc(db, "seans", ayar.seans, "kayit", k), s => { kayit = s.exists() ? s.data() : null; render(); }, () => {});
+  kesGeri = onSnapshot(doc(db, "geri", ayar.seans + "_" + k), s => { geri = s.exists() ? s.data() : null; render(); }, () => {});
+}
+</script>
+</body>
+</html>
