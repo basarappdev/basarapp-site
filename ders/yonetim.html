@@ -7,6 +7,7 @@
 <title>Yönetim · Ders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <style>
 :root{--ink:#12203a;--mute:#5d6b80;--line:#e3e6ea;--lime:#dbff00;--paper:#f6f6f1;--ok:#1f8a4c;--okbg:#e3f6ea;--wait:#c2410c;--waitbg:#fff0e6}
 *{box-sizing:border-box}
@@ -68,6 +69,8 @@ label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div id="qrKutu" hidden style="position:fixed;inset:0;background:rgba(8,14,26,.6);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px"><div style="background:#fff;border-radius:18px;padding:20px;text-align:center;max-width:340px;width:100%"><div id="qrAd" style="font-weight:800;font-size:18px;margin-bottom:10px"></div><div id="qrResim"></div><p class="meta" style="word-break:break-all" id="qrLink"></p><button class="btn" id="qrKapat" style="width:100%">Kapat</button></div></div>
+<div id="senk" hidden style="position:fixed;inset:0;background:rgba(8,14,26,.6);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px"><div style="background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%;max-height:85vh;overflow:auto"><h2 style="margin:0 0 6px">Kayıt listesinden güncelle</h2><div id="senkOzet"></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="senkEvet" style="flex:1">Güncelle</button><button class="btn ghost" id="senkHayir">Vazgeç</button></div></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -96,7 +99,11 @@ let tab = "yoklama", ayar = {}, ogr = [], kayit = {}, haber = [], geri = [], mes
 $("bGiris").onclick = async () => {
   const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
   try { await signInWithPopup(auth, p); }
-  catch (e) { if (/popup/.test(e.code || "")) signInWithRedirect(auth, p); else $("eGiris").textContent = "Giriş olmadı: " + (e.code || e.message); }
+  catch (e) {
+    if (e.code === "auth/popup-blocked") $("eGiris").textContent = "Tarayıcı Google penceresini engelledi. Adres çubuğundaki “açılır pencere” uyarısından izin verip tekrar bas.";
+    else if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") $("eGiris").textContent = "Google penceresi kapandı, tekrar bas.";
+    else $("eGiris").textContent = "Giriş olmadı: " + (e.code || e.message);
+  }
 };
 $("cikis").onclick = () => signOut(auth);
 getRedirectResult(auth).catch(e => { $("eGiris").textContent = "Giriş olmadı: " + (e.code || e.message); });
@@ -133,7 +140,7 @@ function yoklama() {
   const ss = ayar.seanslar || [];
   let h = `<div class="card"><h2>Hangi ders açık?</h2><div class="seans" id="seansSec">${ss.map(s => `<button data-v="${esc(s.id)}" aria-pressed="${ayar.seans === s.id}">${esc(s.ad)}</button>`).join("")}<button data-v="" aria-pressed="${!ayar.seans}">Hiçbiri (ders kapalı)</button></div></div>`;
   const s = seansObj(); if (!s) return h + `<p class="msg">Ders açınca yoklama burada canlı görünür.</p>`;
-  const liste = ogr.filter(o => o.gun === "iki" || o.gun === s.gun);
+  const liste = ogr.filter(o => !o.iptal && o.kod !== "T00" && (o.gun === "iki" || o.gun === s.gun));
   const zarfli = o => s.gun === "cmt" ? o.gun !== "paz" : o.gun === "paz";
   const gel = liste.filter(o => kayit[o.k]?.geldi), zarf = liste.filter(o => kayit[o.k]?.zarf);
   const disari = Object.keys(kayit).filter(k => !liste.some(o => o.k === k)).map(k => ogr.find(o => o.k === k)).filter(Boolean);
@@ -197,7 +204,7 @@ function ayarCiz() {
     <label>Kamp seçenekleri (virgülle)</label><textarea id="aKamp" rows="2">${esc((ayar.kamplar || []).join(", "))}</textarea>
     <button class="btn" id="aKaydet" style="margin-top:10px">Kaydet</button></div>
   <div class="card"><h2>Öğrenciler (${ogr.length})</h2><p class="meta">Her öğrencinin kendi linki var; QR bu linki açar.</p>
-    ${ogr.map(o => `<div class="row"><div><div class="nm">${esc(o.kod || "")} · ${esc(o.ad)}</div><div class="meta">${GUN[o.gun] || ""}</div></div><button class="btn ghost sm" data-kopya="${esc(o.k)}">Linki kopyala</button></div>`).join("")}
+    ${ogr.filter(o => o.kod !== "T00").map(o => `<div class="row"><div><div class="nm">${esc(o.kod || "")} · ${esc(o.ad)}</div><div class="meta">${o.iptal ? "Listeden çıktı" : GUN[o.gun] || ""}</div></div><div style="display:flex;gap:6px"><button class="btn ghost sm" data-qr="${esc(o.k)}">QR</button><button class="btn ghost sm" data-kopya="${esc(o.k)}">Link</button></div></div>`).join("")}
     <h2 style="margin-top:14px">Öğrenci ekle</h2><div class="grid2"><input id="yAd" placeholder="Ad soyad"><select id="yGun"><option value="iki">Cmt + Paz</option><option value="cmt">Cumartesi</option><option value="paz">Pazar</option></select></div>
     <button class="btn" id="yEkle" style="margin-top:8px">Ekle</button></div>`;
 }
@@ -221,6 +228,8 @@ $("icerik").addEventListener("click", async e => {
       const p = [...(ayar.pdfler || [])]; p.splice(i, 1); await setDoc(ref, { pdfler: p }, { merge: true }); toast("Listeden çıkarıldı (Drive'daki dosya silinmez)"); }
     else if (b.id === "csv") csv();
     else if (b.id === "aKaydet") { await setDoc(ref, { waKanal: $("aWa").value.trim(), basarKodu: $("aKod").value.trim(), kamplar: $("aKamp").value.split(",").map(x => x.trim()).filter(Boolean) }, { merge: true }); toast("Kaydedildi"); }
+    else if (b.dataset.qr) { const o = ogr.find(x => x.k === b.dataset.qr); const q = qrcode(0, "M"); q.addData(LINK(o.k)); q.make();
+      $("qrAd").textContent = (o.kod || "") + " · " + o.ad; $("qrResim").innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); $("qrLink").textContent = LINK(o.k); $("qrKutu").hidden = false; }
     else if (b.dataset.kopya) { await navigator.clipboard.writeText(LINK(b.dataset.kopya)); toast("Link kopyalandı"); }
     else if (b.id === "yEkle") { const ad = $("yAd").value.trim(); if (!ad) return toast("Ad yaz");
       const n = Math.max(0, ...ogr.map(o => +(o.kod || "K0").slice(1) || 0)) + 1;
@@ -230,6 +239,48 @@ $("icerik").addEventListener("click", async e => {
 $("icerik").addEventListener("change", async e => {
   if (e.target.id === "geriAc") await setDoc(doc(db, "ayar", "site"), { geriAcik: e.target.checked }, { merge: true });
 });
+
+$("qrKapat").onclick = () => $("qrKutu").hidden = true;
+
+// Kayıt sayfasından gelen güncel liste (#liste=...) — sadece ad, gün ve kayıt kimliği gelir
+const norm = t => String(t || "").toLocaleLowerCase("tr").replace(/\s+/g, " ").trim();
+let gelen = null;
+try { const h = new URLSearchParams(location.hash.slice(1)).get("liste"); if (h) gelen = JSON.parse(decodeURIComponent(escape(atob(h)))); } catch (e) { toast("Liste okunamadı"); }
+function senkPlan() {
+  const plan = { yeni: [], gun: [], ad: [], cik: [], esle: [] }, kul = new Set();
+  gelen.forEach(g => {
+    const o = ogr.find(x => x.kid === g.id) || ogr.find(x => !x.kid && norm(x.ad) === norm(g.ad));
+    if (!o) return plan.yeni.push(g);
+    kul.add(o.k); plan.esle.push([o, g]);
+    if (o.gun !== g.gun) plan.gun.push([o, g]);
+    if (o.iptal) plan.ad.push([o, g]);
+  });
+  ogr.forEach(o => { if (o.kod !== "T00" && !o.iptal && !kul.has(o.k)) plan.cik.push(o); });
+  return plan;
+}
+function senkGoster() {
+  if (!gelen || !ogr.length) return;
+  const p = senkPlan(), li = a => a.map(x => `<li>${esc(x)}</li>`).join("");
+  const degisiklik = p.yeni.length + p.gun.length + p.cik.length + p.ad.length;
+  $("senkOzet").innerHTML = `<p class="meta">Kayıt listesinde ${gelen.length} kişi var.</p>` + (degisiklik ? "" : `<p><b>Her şey zaten güncel.</b></p>`) +
+    (p.yeni.length ? `<p><b>Yeni eklenecek (${p.yeni.length})</b> — bunlara QR etiketi gerekecek:</p><ul>${li(p.yeni.map(g => g.ad + " · " + GUN[g.gun]))}</ul>` : "") +
+    (p.gun.length ? `<p><b>Günü değişen (${p.gun.length})</b></p><ul>${li(p.gun.map(([o, g]) => o.ad + ": " + GUN[o.gun] + " → " + GUN[g.gun]))}</ul>` : "") +
+    (p.ad.length ? `<p><b>Listeye geri dönen (${p.ad.length})</b></p><ul>${li(p.ad.map(([o]) => o.ad))}</ul>` : "") +
+    (p.cik.length ? `<p><b>Kayıt listesinde artık yok (${p.cik.length})</b> — yoklamadan çıkar, kaydı silinmez:</p><ul>${li(p.cik.map(o => o.ad))}</ul>` : "");
+  $("senkEvet").hidden = !degisiklik && !p.esle.some(([o]) => !o.kid);
+  $("senk").hidden = false;
+}
+$("senkHayir").onclick = () => { $("senk").hidden = true; gelen = null; history.replaceState(null, "", location.pathname); };
+$("senkEvet").onclick = async () => {
+  const p = senkPlan(), b = writeBatch(db);
+  let n = Math.max(0, ...ogr.map(o => +(o.kod || "K0").slice(1) || 0));
+  p.esle.forEach(([o, g]) => b.set(doc(db, "ogrenci", o.k), { kid: g.id, gun: g.gun, iptal: false }, { merge: true }));
+  p.yeni.forEach(g => { n++; b.set(doc(db, "ogrenci", yeniKod()), { ad: g.ad, gun: g.gun, kid: g.id, kod: "K" + String(n).padStart(2, "0") }); });
+  p.cik.forEach(o => b.set(doc(db, "ogrenci", o.k), { iptal: true }, { merge: true }));
+  try { await b.commit(); toast("Liste güncellendi" + (p.yeni.length ? " · yeni öğrencilerin QR'ı Ayarlar'da" : "")); $("senk").hidden = true; gelen = null; history.replaceState(null, "", location.pathname); }
+  catch (e) { toast("Olmadı: " + (e.code || e.message)); }
+};
+const senkBekle = setInterval(() => { if (!gelen) return clearInterval(senkBekle); if (ogr.length && !$("panel").hidden) { clearInterval(senkBekle); senkGoster(); } }, 500);
 
 // Claude'un ilk kurulumda öğrenci listesini yüklemesi için (yalnız giriş yapmış yönetici çalıştırabilir)
 window.tkmYukle = async (liste, ayarlar) => {
