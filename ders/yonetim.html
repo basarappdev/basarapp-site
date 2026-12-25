@@ -112,7 +112,7 @@ onAuthStateChanged(auth, u => {
   $("giris").hidden = !!u; $("panel").hidden = !u; $("cikis").hidden = !u;
   if (!u) return;
   const hata = e => { $("icerik").innerHTML = `<p class="msg">Bu hesapla yetki yok (${esc(u.email)}). Doğru Google hesabıyla gir.</p>`; };
-  onSnapshot(doc(db, "ayar", "site"), s => { const eski = ayar.seans; ayar = s.data() || {}; if (eski !== ayar.seans || !kesKayit) bagla(); ciz(); }, hata);
+  onSnapshot(doc(db, "ayar", "site"), s => { const eski = aktifSid(); ayar = s.data() || {}; if (eski !== aktifSid() || !kesKayit) bagla(); ciz(); }, hata);
   onSnapshot(collection(db, "ogrenci"), s => { ogr = s.docs.map(d => ({ k: d.id, ...d.data() })).sort((a, b) => trSort(a.ad, b.ad)); ciz(); }, hata);
   onSnapshot(collection(db, "haber"), s => { haber = s.docs.map(d => ({ k: d.id, ...d.data() })); ciz(); }, hata);
   onSnapshot(collection(db, "geri"), s => { geri = s.docs.map(d => d.data()); ciz(); }, hata);
@@ -120,8 +120,8 @@ onAuthStateChanged(auth, u => {
 });
 function bagla() {
   kesKayit?.(); kayit = {};
-  if (!ayar.seans) { kesKayit = () => {}; return; }
-  kesKayit = onSnapshot(collection(db, "seans", ayar.seans, "kayit"), s => { kayit = {}; s.docs.forEach(d => kayit[d.id] = d.data()); ciz(); });
+  if (!aktifSid()) { kesKayit = () => {}; return; }
+  kesKayit = onSnapshot(collection(db, "seans", aktifSid(), "kayit"), s => { kayit = {}; s.docs.forEach(d => kayit[d.id] = d.data()); ciz(); });
 }
 
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); ciz(true); };
@@ -134,11 +134,17 @@ function ciz(zorla) {
   $("icerik").innerHTML = f();
 }
 
-function seansObj() { return (ayar.seanslar || []).find(s => s.id === ayar.seans); }
+const bugunTR = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
+const saatTR = () => +new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" }).replace(":", "");
+// Ders açık mı: Tunç elle seçtiyse o; "kapali" ise kapalı; boşsa bugünün tarihli dersi kendiliğinden açılır
+const aktifSid = () => ayar?.seans === "kapali" ? "" : (ayar?.seans || ((ayar?.seanslar || []).some(s => s.id === bugunTR()) ? bugunTR() : ""));
+const otomatik = () => !ayar?.seans && !!aktifSid();
+const geriAcikMi = () => !!(ayar?.geriAcik || (otomatik() && saatTR() >= 1730));
+function seansObj() { return (ayar.seanslar || []).find(s => s.id === aktifSid()); }
 
 function yoklama() {
   const ss = ayar.seanslar || [];
-  let h = `<div class="card"><h2>Hangi ders açık?</h2><div class="seans" id="seansSec">${ss.map(s => `<button data-v="${esc(s.id)}" aria-pressed="${ayar.seans === s.id}">${esc(s.ad)}</button>`).join("")}<button data-v="" aria-pressed="${!ayar.seans}">Hiçbiri (ders kapalı)</button></div></div>`;
+  let h = `<div class="card"><h2>Hangi ders açık?</h2><div class="seans" id="seansSec"><button data-v="" aria-pressed="${!ayar.seans}">Otomatik: ders günü kendiliğinden açılır${otomatik() ? " (bugün açık)" : ""}</button>${ss.map(s => `<button data-v="${esc(s.id)}" aria-pressed="${ayar.seans === s.id}">${esc(s.ad)}</button>`).join("")}<button data-v="kapali" aria-pressed="${ayar.seans === "kapali"}">Kapalı</button></div></div>`;
   const s = seansObj(); if (!s) return h + `<p class="msg">Ders açınca yoklama burada canlı görünür.</p>`;
   const liste = ogr.filter(o => !o.iptal && o.kod !== "T00" && (o.gun === "iki" || o.gun === s.gun));
   const zarfli = o => s.gun === "cmt" ? o.gun !== "paz" : o.gun === "paz";
@@ -192,7 +198,7 @@ function csv() {
 function geriCiz() {
   const s = seansObj(); const ad = k => ogr.find(o => o.k === k)?.ad || "?";
   const sn = (ayar.seanslar || []).map(x => ({ ...x, g: geri.filter(g => g.seans === x.id) }));
-  return `<div class="card"><label class="sw"><input type="checkbox" id="geriAc" ${ayar.geriAcik ? "checked" : ""}>Geri bildirim öğrencilere açık</label><p class="meta">Dersin son 10 dakikasında aç.</p></div>` +
+  return `<div class="card"><label class="sw"><input type="checkbox" id="geriAc" ${ayar.geriAcik ? "checked" : ""}>Geri bildirim öğrencilere açık</label><p class="meta">Otomatik modda ders günü 17:30\'da kendiliğinden açılır; istersen daha önce aç.</p></div>` +
     sn.map(x => { const ort = x.g.length ? (x.g.reduce((t, g) => t + g.puan, 0) / x.g.length).toFixed(1) : "–";
       return `<div class="card"><h2>${esc(x.ad)} · ortalama ${ort} ⭐ (${x.g.length} kişi)</h2>${x.g.map(g => `<div class="row"><div><div class="nm">${"⭐".repeat(g.puan)} ${esc(ad(g.k))}</div>${g.yorum ? `<div>${esc(g.yorum)}</div>` : ""}<div class="meta">Paylaşım: ${{ adla: "adıyla olur", adsiz: "adsız olur", hayir: "paylaşılmasın" }[g.izin] || ""}</div></div></div>`).join("")}</div>`; }).join("");
 }
@@ -213,8 +219,8 @@ $("icerik").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   const ref = doc(db, "ayar", "site");
   try {
-    if (b.closest("#seansSec")) { await setDoc(ref, { seans: b.dataset.v }, { merge: true }); toast(b.dataset.v ? "Ders açıldı" : "Ders kapatıldı"); }
-    else if (b.dataset.elle) await setDoc(doc(db, "seans", ayar.seans, "kayit", b.dataset.elle), { geldi: serverTimestamp(), zarf: false, elle: true });
+    if (b.closest("#seansSec")) { await setDoc(ref, { seans: b.dataset.v }, { merge: true }); toast(b.dataset.v === "kapali" ? "Ders kapatıldı" : b.dataset.v ? "Ders açıldı" : "Otomatik: ders günü kendiliğinden açılır"); }
+    else if (b.dataset.elle) await setDoc(doc(db, "seans", aktifSid(), "kayit", b.dataset.elle), { geldi: serverTimestamp(), zarf: false, elle: true });
     else if (b.id === "pEkle") { const ad = $("pAd").value.trim(), url = $("pUrl").value.trim();
       if (!ad || !/^https:\/\//.test(url)) return toast("Ad ve https:// ile başlayan link gerekli");
       await setDoc(ref, { pdfler: [...(ayar.pdfler || []), { ad, url, acik: false }] }, { merge: true }); toast("Eklendi (kapalı)"); }

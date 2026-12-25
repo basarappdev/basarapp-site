@@ -93,12 +93,18 @@ k = k.replace(/[^a-z0-9]/gi, "").slice(0, 40);
 let ogr = null, ayar = null, kayit = null, haber = null, geri = null;
 const st = { kamplar: new Set(), kimin: "ogrenci", puan: 0, izin: "" };
 
+const bugunTR = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Istanbul" });
+const saatTR = () => +new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" }).replace(":", "");
+// Ders açık mı: Tunç elle seçtiyse o; "kapali" ise kapalı; boşsa bugünün tarihli dersi kendiliğinden açılır
+const aktifSid = () => ayar?.seans === "kapali" ? "" : (ayar?.seans || ((ayar?.seanslar || []).some(s => s.id === bugunTR()) ? bugunTR() : ""));
+const otomatik = () => !ayar?.seans && !!aktifSid();
+const geriAcikMi = () => !!(ayar?.geriAcik || (otomatik() && saatTR() >= 1730));
 function render(zorla) {
   if (!ogr || !ayar) return;
   const a = document.activeElement;
   if (!zorla && a && /INPUT|TEXTAREA/.test(a.tagName) && $("app").contains(a)) { clearTimeout(render.t); render.t = setTimeout(() => render(), 1500); return; }
   oku();
-  const sid = ayar.seans || "";
+  const sid = aktifSid();
   const seans = (ayar.seanslar || []).find(s => s.id === sid);
   const bugunVar = seans && (ogr.gun === "iki" || ogr.gun === seans.gun);
   $("hello").innerHTML = "Merhaba <span>" + esc(ogr.ad.split(" ")[0]) + "</span>";
@@ -148,7 +154,7 @@ function render(zorla) {
   h += `</div>`;
 
   // 6) Geri bildirim + Başar kodu
-  if (seans && ayar.geriAcik) {
+  if (seans && geriAcikMi()) {
     h += `<div class="card"><h2>Dersi nasıl buldun?</h2>`;
     if (geri) {
       h += `<div class="done"><b>✓</b><div>Teşekkürler! Geri bildirimin alındı.</div></div>`;
@@ -168,7 +174,7 @@ function render(zorla) {
     <div class="bi"><img src="/icon-192.png" alt="" width="48" height="48"><div><h2>Başar!</h2><p style="margin:0">Odaklan, adan büyüsün. Ders çalıştıkça kendi adanı kur.</p></div></div>
     <div class="shots"><img src="/ek-odak-iskele_tr.jpg" alt="Odak ekranı" loading="lazy"><img src="/ek-gorev_tr.jpg" alt="Görev kitapçığı" loading="lazy"><img src="/ek-istat_tr.jpg" alt="Haftalık istatistik" loading="lazy"></div>`;
   if (ayar.basarKodu && geri) h += `<p>Teşekkür hediyemiz, uygulamada kullanabileceğin indirim kodu:</p><div class="code">${esc(ayar.basarKodu)}</div>`;
-  else if (ayar.basarKodu && seans && ayar.geriAcik) h += `<p>Yukarıdan geri bildirim gönderince sana özel indirim kodu burada açılır.</p>`;
+  else if (ayar.basarKodu && seans && geriAcikMi()) h += `<p>Yukarıdan geri bildirim gönderince sana özel indirim kodu burada açılır.</p>`;
   h += `<a class="btn lime" href="https://basarapp.com/indir" target="_blank" rel="noopener">Başar!'ı indir</a></div>`;
 
   // 8) Hocaya mesaj (her zaman açık)
@@ -189,7 +195,7 @@ function oku() { // formdaki değerleri yeniden çizimden önce sakla
 $("app").addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   oku();
-  const sid = ayar.seans;
+  const sid = aktifSid();
   try {
     if (b.id === "bGeldi") { b.disabled = true; b.textContent = "Kaydediliyor…";
       await setDoc(doc(db, "seans", sid, "kayit", k), { geldi: serverTimestamp(), zarf: false }); }
@@ -235,8 +241,8 @@ $("app").addEventListener("click", async e => {
     ogr = o.data();
   } catch (e) { $("app").innerHTML = `<p class="msg">Bağlantı kurulamadı. İnterneti kontrol edip sayfayı yenile.</p>`; return; }
   onSnapshot(doc(db, "ayar", "site"), s => {
-    const yeni = s.data() || {}; const eski = ayar?.seans; ayar = yeni;
-    if (eski !== ayar.seans) baglaSeans();
+    const yeni = s.data() || {}; const eski = ayar ? aktifSid() : undefined; ayar = yeni;
+    if (eski !== aktifSid()) baglaSeans();
     render();
   });
   onSnapshot(doc(db, "haber", k), s => { haber = s.exists() ? s.data() : null; render(); }, () => {});
@@ -245,9 +251,9 @@ $("app").addEventListener("click", async e => {
 let kesSeans = null, kesGeri = null;
 function baglaSeans() {
   kesSeans?.(); kesGeri?.(); kayit = null; geri = null;
-  if (!ayar.seans) return;
-  kesSeans = onSnapshot(doc(db, "seans", ayar.seans, "kayit", k), s => { kayit = s.exists() ? s.data() : null; render(); }, () => {});
-  kesGeri = onSnapshot(doc(db, "geri", ayar.seans + "_" + k), s => { geri = s.exists() ? s.data() : null; render(); }, () => {});
+  if (!aktifSid()) return;
+  kesSeans = onSnapshot(doc(db, "seans", aktifSid(), "kayit", k), s => { kayit = s.exists() ? s.data() : null; render(); }, () => {});
+  kesGeri = onSnapshot(doc(db, "geri", aktifSid() + "_" + k), s => { geri = s.exists() ? s.data() : null; render(); }, () => {});
 }
 </script>
 </body>
