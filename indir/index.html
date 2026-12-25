@@ -25,7 +25,9 @@ h1{font-size:31px;line-height:1.12;letter-spacing:-.6px;font-weight:800;max-widt
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:400px;padding:13px 16px;border-radius:15px;background:var(--m);color:#082018;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 28px rgba(95,211,166,.28)}
 .btn .cih{width:30px;height:30px;flex:0 0 30px}
 .iki{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}.iki small{font-size:12.5px;font-weight:700;opacity:.78}.iki b{font-size:18.5px;font-weight:800}
-.rozet{display:inline-block;line-height:0;border-radius:11px;margin:6px 0 2px}.rozet img{height:60px;width:auto}
+.magazalar{display:flex;flex-wrap:wrap;gap:15px;justify-content:center;align-items:center;margin:6px 0 2px}
+.rozet{display:inline-block;line-height:0;border-radius:11px}
+.gp{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;height:60px;min-width:178px;padding:0 20px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.35);color:#cfd6e4;line-height:1.15;text-align:left}.gp small{font-size:12px;font-weight:600;color:var(--s)}.gp b{font-size:20px;font-weight:700}.rozet img{height:60px;width:auto}
 .uc{padding:7px 14px;border-radius:20px;background:rgba(255,212,94,.13);border:1px solid rgba(255,212,94,.4);color:var(--a);font-weight:700;font-size:14px}
 .guv{color:var(--s);font-size:13.5px}
 .vitrin{margin:22px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.45);max-width:1040px}
@@ -87,9 +89,10 @@ footer{text-align:center;color:var(--s);font-size:13px;padding:8px 0 18px}footer
     <p class="ad">Başar!</p>
     <h1 data-en="An island that grows &lt;em&gt;while you stay off your phone&lt;/em&gt;">Telefona bakmadıkça <em>büyüyen bir ada</em></h1>
     <p class="alt" data-en="A focus timer for studying and working. Start the timer, put your phone down, and your island grows.">Ders çalışırken ve iş yaparken yanında duran bir odak zamanlayıcı. Süreyi başlat, telefonu bırak, adan büyüsün.</p>
-    <a class="rozet" data-go href="https://apps.apple.com/tr/app/id6821430105"><img data-dil src="rozet-appstore_tr.svg" alt="App Store'dan İndirin" width="227" height="60"></a>
+    <div class="magazalar"><a class="rozet" data-go href="https://apps.apple.com/tr/app/id6821430105"><img data-dil src="rozet-appstore_tr.svg" alt="App Store'dan İndirin" width="227" height="60"></a>
+    <span class="gp" aria-disabled="true"><small data-en="Coming soon">Yakında</small><b>Google Play</b></span></div>
     <p class="uc" data-en="Free for the first 3 days">İlk 3 gün ücretsiz</p>
-    <p class="guv" data-en="No account · No ads · Google Play coming soon">Hesap gerekmez · Reklam yok · Google Play yakında</p>
+    <p class="guv" data-en="No account · No ads">Hesap gerekmez · Reklam yok</p>
     <div class="vitrin"><img src="ada-buyuk.jpg" alt="" width="1100" height="444"></div>
   </header>
 
@@ -225,7 +228,8 @@ footer{text-align:center;color:var(--s);font-size:13px;padding:8px 0 18px}footer
 
   <div class="son">
     <p data-en="Your island, your effort, your Başar!">Senin adan, senin emeğin, senin Başar'ın.</p>
-    <a class="rozet" data-go href="https://apps.apple.com/tr/app/id6821430105"><img data-dil src="rozet-appstore_tr.svg" alt="App Store'dan İndirin" width="227" height="60"></a>
+    <div class="magazalar"><a class="rozet" data-go href="https://apps.apple.com/tr/app/id6821430105"><img data-dil src="rozet-appstore_tr.svg" alt="App Store'dan İndirin" width="227" height="60"></a>
+    <span class="gp" aria-disabled="true"><small data-en="Coming soon">Yakında</small><b>Google Play</b></span></div>
   </div>
   <footer><a href="https://basarapp.com/">basarapp.com</a></footer>
 </div>
