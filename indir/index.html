@@ -2,41 +2,246 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Başar! · İndir</title>
-<meta name="description" content="Başar! App Store'da. Odaklan, adan büyüsün.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Başar! · Telefona bakmadıkça büyüyen bir ada</title>
+<meta name="description" content="Başar!: süreyi başlat, telefonu bırak, adan büyüsün. iPhone ve iPad için odak zamanlayıcı. İlk 3 gün ücretsiz.">
+<meta name="theme-color" content="#0d152a">
 <link rel="icon" href="../favicon-64.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-  :root{color-scheme:dark}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0d152a;color:#f0f3f9;text-align:center}
-  .box{max-width:380px;padding:28px 20px;display:flex;flex-direction:column;gap:16px;align-items:center}
-  img{width:112px;height:112px;border-radius:24px}
-  h1{margin:0;font-size:28px}
-  p{margin:0;color:#a8b2c7;font-size:15px;line-height:1.5}
-  a.btn{display:block;width:100%;box-sizing:border-box;padding:15px;border-radius:12px;background:#5fd3a6;color:#0d152a;font-weight:700;font-size:17px;text-decoration:none}
-  a.sub{color:#a8b2c7;font-size:15px}
+:root{color-scheme:dark;--z:#0d152a;--k:#141f3a;--y:#f0f3f9;--s:#a8b2c7;--m:#5fd3a6;--a:#ffd45e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--z);color:var(--y);-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+img{max-width:100%;height:auto;display:block}
+h1,h2,p,figure{margin:0}
+em{font-style:normal;color:var(--m)}
+h1 em{display:block}
+.hero{text-align:center;padding:34px 0 8px;display:flex;flex-direction:column;align-items:center;gap:13px}
+.hero .ik{width:84px;height:84px;border-radius:19px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.ad{font-size:15px;font-weight:700;color:var(--s)}
+h1{font-size:31px;line-height:1.12;letter-spacing:-.6px;font-weight:800;max-width:18em}
+.alt{color:var(--s);font-size:16.5px;line-height:1.45;max-width:30em}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:400px;padding:13px 16px;border-radius:15px;background:var(--m);color:#082018;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 10px 28px rgba(95,211,166,.28)}
+.btn .cih{width:30px;height:30px;flex:0 0 30px}
+.iki{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}.iki small{font-size:12.5px;font-weight:700;opacity:.78}.iki b{font-size:18.5px;font-weight:800}
+.rozet{display:inline-block;line-height:0;border-radius:11px;margin:6px 0 2px}.rozet img{height:60px;width:auto}
+.uc{padding:7px 14px;border-radius:20px;background:rgba(255,212,94,.13);border:1px solid rgba(255,212,94,.4);color:var(--a);font-weight:700;font-size:14px}
+.guv{color:var(--s);font-size:13.5px}
+.vitrin{margin:22px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.45);max-width:1040px}
+section{padding:44px 0 4px}
+h2{font-size:25px;line-height:1.16;letter-spacing:-.4px;font-weight:800;margin-bottom:10px}
+.ac{color:var(--s);font-size:16px;line-height:1.5;margin-bottom:14px}
+ul.md{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+ul.md li{position:relative;padding-left:26px;font-size:15.5px;line-height:1.45;color:#dfe6f2}
+ul.md li::before{content:"";position:absolute;left:4px;top:.5em;width:9px;height:9px;border-radius:3px;background:var(--m);transform:rotate(45deg)}
+.adim{display:grid;gap:10px;margin:0 0 18px}
+.adim div{background:var(--k);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.adim b{flex:0 0 38px;height:38px;border-radius:19px;background:var(--a);color:#152347;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.adim span{font-size:15.5px;line-height:1.4}.adim strong{display:block;font-size:16.5px}
+.buyu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.buyu figure{position:relative}
+.buyu img{border-radius:14px;width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.buyu figcaption{position:absolute;left:8px;top:8px;background:#fff;color:#0e2646;font-weight:800;font-size:12.5px;padding:5px 10px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.tel{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 12px}
+.tel img,.cift img,.medya>img{border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.4);width:100%}
+.tel figcaption{margin-top:8px;text-align:center;color:var(--s);font-size:13.5px;font-weight:600}
+.ara{color:var(--s);font-size:15px;font-weight:600;margin:4px 0 10px}
+.cift{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dort{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dort img{border-radius:14px;width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.sss{display:grid;gap:10px}
+details{background:var(--k);border-radius:14px;padding:0 16px;border:1px solid rgba(255,255,255,.07)}
+summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--m);font-weight:800}details[open] summary::after{content:"−"}
+details p{padding:0 0 15px;color:var(--s);font-size:15px;line-height:1.5}
+.son{text-align:center;padding:48px 0 26px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.son p{font-size:23px;line-height:1.25;font-weight:800;letter-spacing:-.3px}
+footer{text-align:center;color:var(--s);font-size:13px;padding:8px 0 18px}footer a{color:var(--s)}
+.sabit{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:center;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(13,21,42,0),rgba(13,21,42,.96) 34%);transform:translateY(110%);transition:transform .25s}
+.sabit.acik{transform:none}.sabit .btn{padding:11px 15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sabit{transition:none}}
+@media (min-width:860px){
+ .w{padding:0 36px}
+ .hero{padding:64px 0 10px;gap:16px}.hero .ik{width:104px;height:104px;border-radius:24px}
+ h1{font-size:56px;letter-spacing:-1.4px}.alt{font-size:21px}.vitrin{margin-top:36px}
+ section{padding:84px 0 0}
+ h2{font-size:38px;letter-spacing:-.8px;margin-bottom:14px}.ac{font-size:19px;margin-bottom:20px}
+ ul.md li{font-size:18px}.adim span{font-size:17px}.adim strong{font-size:19px}
+ .sat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+ .sat.ters .yazi{order:2}
+ .orta{text-align:center;max-width:820px;margin:0 auto 26px}.orta .ac{margin-left:auto;margin-right:auto}
+ .adim{grid-template-columns:repeat(3,1fr);gap:16px}.adim div{align-items:flex-start}.ara{text-align:center;font-size:17px;margin:10px 0 14px}
+ .buyu{grid-template-columns:repeat(4,1fr);gap:16px}.buyu figcaption{font-size:15px;padding:7px 14px;left:12px;top:12px}
+ .tel{grid-template-columns:repeat(4,1fr);gap:22px}.tel figcaption{font-size:16px}
+ .dort{gap:14px}
+ .sss{grid-template-columns:1fr 1fr;gap:14px;align-items:start}summary{font-size:17.5px}details p{font-size:16px}
+ .son{padding:90px 0 40px}.son p{font-size:36px}
+}
 </style>
 </head>
 <body>
-<div class="box">
-  <img src="../icon-192.png" alt="Başar!">
-  <h1>Başar!</h1>
-  <p id="msg">Odaklan, adan büyüsün. İlk 3 gün ücretsiz.</p>
-  <a class="btn" id="go" href="https://apps.apple.com/tr/app/id6821430105">App Store'dan indir</a>
-  <p id="gp">Google Play sürümü yakında.</p>
-  <a class="sub" href="https://basarapp.com/">basarapp.com</a>
+<div class="w">
+  <header class="hero" id="ust">
+    <img class="ik" src="../icon-192.png" alt="Başar!" width="104" height="104">
+    <p class="ad">Başar!</p>
+    <h1 data-en="An island that grows &lt;em&gt;while you stay off your phone&lt;/em&gt;">Telefona bakmadıkça <em>büyüyen bir ada</em></h1>
+    <p class="alt" data-en="A focus timer for studying and working. Start the timer, put your phone down, and your island grows.">Ders çalışırken ve iş yaparken yanında duran bir odak zamanlayıcı. Süreyi başlat, telefonu bırak, adan büyüsün.</p>
+    <a class="rozet" data-go href="https://apps.apple.com/tr/app/id6821430105"><img data-dil src="rozet-appstore_tr.svg" alt="App Store'dan İndirin" width="227" height="60"></a>
+    <p class="uc" data-en="Free for the first 3 days">İlk 3 gün ücretsiz</p>
+    <p class="guv" data-en="No account · No ads · Google Play coming soon">Hesap gerekmez · Reklam yok · Google Play yakında</p>
+    <div class="vitrin"><img src="ada-buyuk.jpg" alt="" width="1100" height="444"></div>
+  </header>
+
+  <section>
+    <div class="orta">        <h2 data-en="How does &lt;em&gt;it work?&lt;/em&gt;">Nasıl <em>çalışır?</em></h2></div>
+        <div class="adim">
+          <div><b>1</b><span><strong data-en="Start the timer">Süreyi başlat</strong><i style="font-style:normal" data-en="Pick what you'll work on and for how long.">Neye, ne kadar çalışacağını seç.</i></span></div>
+          <div><b>2</b><span><strong data-en="Put your phone down">Telefonu bırak</strong><i style="font-style:normal" data-en="Your plant grows while you work.">Sen çalışırken bitkin büyür.</i></span></div>
+          <div><b>3</b><span><strong data-en="Your island grows">Adan büyür</strong><i style="font-style:normal" data-en="Each session plants something and earns you points to build with.">Her seans adana bir bitki diker, adanı kurman için puan kazandırır.</i></span></div>
+        </div>
+      <p class="ara" data-en="The same island, as the hours add up:">Aynı ada, çalıştıkça:</p>
+      <div class="buyu">
+        <figure><img src="ada-1.jpg" alt="" width="744" height="300" loading="lazy"><figcaption data-en="Day one">İlk gün</figcaption></figure>
+        <figure><img src="ada-2.jpg" alt="" width="744" height="300" loading="lazy"><figcaption data-en="10 hours">10 saat</figcaption></figure>
+        <figure><img src="ada-3.jpg" alt="" width="744" height="300" loading="lazy"><figcaption data-en="50 hours">50 saat</figcaption></figure>
+        <figure><img src="ada-4.jpg" alt="" width="744" height="300" loading="lazy"><figcaption data-en="Months later">Aylar sonra</figcaption></figure>
+      </div>
+  </section>
+
+  <section>
+    <div class="orta">
+      <h2 data-en="Choose where &lt;em&gt;you focus&lt;/em&gt;">Çalışma ekranını <em>kendin seç</em></h2>
+      <p class="ac" data-en="Eight different focus screens. Your house, your friends, and your own island stay in view while you work.">Sekiz farklı çalışma ekranı var. Evin, dostların ve kendi adan çalışırken karşında durur.</p>
+    </div>
+    <div class="tel">
+      <figure><img data-dil src="kose_tr.jpg" alt="" width="540" height="1171" loading="lazy"><figcaption data-en="Island corner">Ada köşesi</figcaption></figure>
+      <figure><img data-dil src="dostlar_tr.jpg" alt="" width="540" height="1171" loading="lazy"><figcaption data-en="With friends">Dostlarla</figcaption></figure>
+      <figure><img data-dil src="pencere_tr.jpg" alt="" width="540" height="1171" loading="lazy"><figcaption data-en="Island window">Ada penceresi</figcaption></figure>
+      <figure><img data-dil src="panorama_tr.jpg" alt="" width="540" height="1171" loading="lazy"><figcaption data-en="Island panorama">Ada panoraması</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sat ters">
+      <div class="yazi">
+        <h2 data-en="See how much &lt;em&gt;you really worked&lt;/em&gt;">Neye ne kadar çalıştığını <em>gör</em></h2>
+        <p class="ac" data-en="Başar! keeps the record for you. You see what you put your time into, and when you work best.">Kaydı Başar! tutar. Zamanını neye verdiğini ve en iyi ne zaman çalıştığını görürsün.</p>
+        <ul class="md">
+          <li data-en="How long you worked on each subject or project">Hangi derse, hangi işe ne kadar çalıştığın</li>
+          <li data-en="Daily, weekly, monthly, and yearly totals">Günlük, haftalık, aylık ve yıllık toplamların</li>
+          <li data-en="Your most productive hours of the day">Günün en verimli saatlerin</li>
+          <li data-en="Your working type: early bird, day person, or night owl">Çalışma tipin: sabahçı mısın, gündüzcü mü, gece kuşu mu</li>
+          <li data-en="If you like, mark how each session went with one tap and see the hours you feel best">İstersen her seansın sonunda nasıl geçtiğini tek dokunuşla işaretle, kendini en iyi hissettiğin saatleri gör</li>
+          <li data-en="Days left until your exam, and questions solved by subject">Sınavına kalan gün ve ders ders çözdüğün sorular</li>
+        </ul>
+      </div>
+      <div class="cift medya"><img data-dil src="../ek-istat_tr.jpg" alt="" width="540" height="1169" loading="lazy"><img data-dil src="ritim_tr.jpg" alt="" width="540" height="1171" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sat">
+      <div class="yazi">
+        <h2 data-en="Your character &lt;em&gt;writes to you&lt;/em&gt;">Adandaki karakterin <em>sana yazar</em></h2>
+        <p class="ac" data-en="The character on your island keeps in touch with you. Set up the mailbox and the letters start coming.">Adandaki karakterin seninle iletişim kurar. Posta kutusunu kur, mektuplar gelmeye başlasın.</p>
+        <ul class="md">
+          <li data-en="It notices your week and your effort">Haftanı ve emeğini görür, sana anlatır</li>
+          <li data-en="Each letter comes with a photo from your island">Her mektubun yanında adandan bir fotoğraf olur</li>
+          <li data-en="Sometimes it's a thank-you, sometimes a small wish">Bazen bir teşekkür gelir, bazen küçük bir dilek</li>
+        </ul>
+      </div>
+      <div class="cift medya"><img data-dil src="posta_tr.jpg" alt="" width="560" height="960" loading="lazy"><img data-dil src="mektup_tr.jpg" alt="" width="560" height="960" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sat ters">
+      <div class="yazi">
+        <h2 data-en="Quests and &lt;em&gt;stars you earn at night&lt;/em&gt;">Görevler ve <em>akşam kazanılan yıldızlar</em></h2>
+        <p class="ac" data-en="There's a new reason to sit down every day.">Her gün masaya oturmak için yeni bir sebep.</p>
+        <ul class="md">
+          <li data-en="Daily, weekly, and monthly quests">Günlük, haftalık ve aylık görevler</li>
+          <li data-en="Planets, shooting stars, and northern lights for your night sky">Gece gökyüzün için gezegenler, kayan yıldızlar, kuzey ışıkları</li>
+          <li data-en="Rare plants and visiting animals">Nadir bitkiler ve adana uğrayan misafir hayvanlar</li>
+          <li data-en="Some things can't be bought, only earned through quests">Bazı şeyler satın alınmaz, yalnız görevle kazanılır</li>
+        </ul>
+      </div>
+      <div class="cift medya"><img data-dil src="../ek-gorev_tr.jpg" alt="" width="540" height="1169" loading="lazy"><img src="kuzey.jpg" alt="" width="540" height="1169" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sat">
+      <div class="yazi">
+        <h2 data-en="Build your island &lt;em&gt;your way&lt;/em&gt;">Adanı <em>dilediğin gibi kur</em></h2>
+        <p class="ac" data-en="Spend the points you earn by working in the shop.">Çalışarak kazandığın puanları mağazada harca.</p>
+        <ul class="md">
+          <li data-en="14 homes, from a sleeping bag to a palace">Uyku tulumundan saraya 14 ev</li>
+          <li data-en="A lighthouse, a windmill, a greenhouse, ships">Deniz feneri, değirmen, sera, gemiler</li>
+          <li data-en="Friends that move in: dog, cat, rabbit, ducks">Adana yerleşen dostlar: köpek, kedi, tavşan, ördekler</li>
+          <li data-en="Day and night, four seasons, rain and snow">Gece ve gündüz, dört mevsim, yağmur ve kar</li>
+        </ul>
+      </div>
+      <div class="dort medya"><img src="../ada-ev.jpg" alt="" width="640" height="480" loading="lazy"><img src="../ada-viking.jpg" alt="" width="640" height="480" loading="lazy"><img src="../ada-fener.jpg" alt="" width="640" height="480" loading="lazy"><img src="../ada-gol.jpg" alt="" width="640" height="480" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sat ters">
+      <div class="yazi">
+        <h2 data-en="Set it up &lt;em&gt;the way you like&lt;/em&gt;">Kendine göre <em>ayarla</em></h2>
+        <p class="ac" data-en="The settings are simple, and everything is optional.">Ayarlar sade; hepsi isteğe bağlı.</p>
+        <ul class="md">
+          <li data-en="Time left on the Lock Screen and in the Dynamic Island, in 14 designs">Kilit ekranında ve Dynamic Island'da kalan süre, 14 tasarım</li>
+          <li data-en="Home Screen widgets: your island, your week, your goal">Ana ekran widget'ları: adan, haftan, hedefin</li>
+          <li data-en="Rain, waves, forest, fireplace, and café sounds">Yağmur, dalga, orman, şömine ve kafe sesleri</li>
+          <li data-en="Breaks, a daily goal, and a daily reminder">Mola, günlük hedef ve günlük hatırlatma</li>
+          <li data-en="Choose the season and weather yourself, or leave it to the calendar">Mevsimi ve havayı sen seç ya da takvime bırak</li>
+        </ul>
+      </div>
+      <div class="cift medya"><img data-dil src="kilit_tr.jpg" alt="" width="600" height="800" loading="lazy"><img data-dil src="widget_tr.jpg" alt="" width="550" height="850" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="orta"><h2 data-en="Quick questions">Kısa sorular</h2></div>
+    <div class="sss">
+      <details><summary data-en="Is this a real app?">Bu gerçek bir uygulama mı?</summary><p data-en="Yes. The button opens the Başar! page on Apple's App Store, and you download it from there. Nothing is downloaded from this site.">Evet. Düğme, Apple'ın App Store'undaki Başar! sayfasını açar; uygulamayı oradan indirirsin. Bu siteden hiçbir şey inmez.</p></details>
+      <details><summary data-en="Is it paid?">Ücretli mi?</summary><p data-en="All features are free for the first 3 days. After that it continues with a paid membership; the price depends on the plan you choose.">İlk 3 gün tüm özellikler ücretsiz. Sonrasında ücretli üyelikle devam eder; ücret seçtiğin plana göre değişir.</p></details>
+      <details><summary data-en="What happens when the trial ends?">Deneme bitince ne olur?</summary><p data-en="If you don't subscribe, the app locks. Your island and your data aren't deleted; when you subscribe you pick up where you left off.">Üye olmazsan uygulama kilitlenir. Adan ve verilerin silinmez; üye olduğunda kaldığın yerden devam edersin.</p></details>
+      <details><summary data-en="Is it only for iPhone?">Sadece iPhone mu?</summary><p data-en="For now it's on iPhone and iPad. The Google Play version is coming soon.">Şimdilik iPhone ve iPad'de. Google Play sürümü yakında.</p></details>
+      <details><summary data-en="Do I need an internet connection?">İnternet gerekir mi?</summary><p data-en="No. It works without an internet connection.">Hayır. İnternet olmadan da çalışır.</p></details>
+      <details><summary data-en="Do I have to create an account?">Hesap açmam gerekir mi?</summary><p data-en="No. There's no sign-up, and there are no ads.">Hayır. Üyelik formu, e-posta ya da şifre yok; reklam da yok.</p></details>
+      <details><summary data-en="Where is my data kept?">Verilerim nerede duruyor?</summary><p data-en="Your island and notes stay on your device. If you choose, they sync between your iPhone and iPad through your own iCloud.">Adan ve notların cihazında durur. İstersen kendi iCloud'unla iPhone ve iPad'in arasında eşitlenir.</p></details>
+      <details><summary data-en="Does the timer stop when I lock my phone?">Telefonu kilitleyince süre durur mu?</summary><p data-en="No. The timer keeps running, and you can see the time left on the Lock Screen.">Hayır. Süre işlemeye devam eder; kalan süreyi kilit ekranında görürsün.</p></details>
+      <details><summary data-en="Can I take breaks?">Mola verebilir miyim?</summary><p data-en="Yes. You can turn on breaks between sessions and set how long they last.">Evet. Seans aralarında molayı açabilir, süresini kendin belirleyebilirsin.</p></details>
+      <details><summary data-en="What are the points for?">Bilgi Puanı (BP) ne işe yarar?</summary><p data-en="You earn Knowledge Points (KP) by working. You spend them in the shop on homes, buildings, and friends for your island. Quest rewards can't be bought.">Çalıştıkça kazanırsın. Mağazada adan için ev, yapı ve dost almaya harcarsın. Görev ödülleri satılmaz, yalnız görevle kazanılır.</p></details>
+      <details><summary data-en="How do I cancel my membership?">Üyeliği nasıl iptal ederim?</summary><p data-en="On your iPhone, go to Settings, tap your name, then Subscriptions. You can cancel there at any time.">iPhone'unda Ayarlar > adın > Abonelikler bölümünden dilediğin zaman iptal edersin.</p></details>
+      <details><summary data-en="Which languages does it support?">Hangi dillerde?</summary><p data-en="English and Turkish.">Türkçe ve İngilizce.</p></details>
+      <details><summary data-en="Is it only for students?">Sadece öğrenciler için mi?</summary><p data-en="No. You can use it for studying, reading, a project, or work; you name your own categories.">Hayır. Ders, kitap okuma, proje ya da iş için kullanabilirsin; kategorileri kendin adlandırırsın.</p></details>
+    </div>
+  </section>
+
+  <div class="son">
+    <p data-en="Your island, your effort, your Başar!">Senin adan, senin emeğin, senin Başar'ın.</p>
+    <a class="rozet" data-go href="https://apps.apple.com/tr/app/id6821430105"><img data-dil src="rozet-appstore_tr.svg" alt="App Store'dan İndirin" width="227" height="60"></a>
+  </div>
+  <footer><a href="https://basarapp.com/">basarapp.com</a></footer>
 </div>
+<div class="sabit" id="sabit"><a class="btn" data-go href="https://apps.apple.com/tr/app/id6821430105"><svg class="cih" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M12 7v7m0 0-2.6-2.6M12 14l2.6-2.6M10 17.6h4"/></svg><span class="iki"><small data-en="Free for the first 3 days">İlk 3 gün ücretsiz</small><b data-en="Download on the App Store">App Store'dan indir</b></span></a></div>
 <script>
-// iPhone/iPad'de doğrudan App Store açılır; diğer cihazlarda bu sayfa kalır.
+// Takip kodu, çerez ya da üçüncü taraf betiği yoktur. Yalnız: dil ve alttaki sabit düğmenin görünmesi.
 (function(){
-  var ua=navigator.userAgent||"", ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   if(!/^tr/i.test(navigator.language||"tr")){
     document.documentElement.lang="en";
-    document.getElementById("msg").textContent="Focus, and watch your island grow. Free for the first 3 days.";
-    document.getElementById("go").textContent="Download on the App Store";
-    document.getElementById("gp").textContent="Google Play version coming soon.";
+    document.title="Başar! · An island that grows while you stay off your phone";
+    [].forEach.call(document.querySelectorAll("[data-en]"),function(e){e.innerHTML=e.getAttribute("data-en");});
+    [].forEach.call(document.querySelectorAll("img[data-dil]"),function(e){e.src=e.getAttribute("src").replace(/_tr\.(jpg|svg)$/,"_en.$1");});
+    [].forEach.call(document.querySelectorAll("[data-go]"),function(e){e.href="https://apps.apple.com/app/id6821430105";});
   }
-  if(ios) setTimeout(function(){ location.replace("https://apps.apple.com/tr/app/id6821430105"); }, 300);
+  var s=document.getElementById("sabit"),b=document.querySelector(".hero .rozet");
+  if("IntersectionObserver" in window){new IntersectionObserver(function(g){s.classList.toggle("acik",!g[0].isIntersecting);},{threshold:0}).observe(b);}else{s.classList.add("acik");}
 })();
 </script>
 </body>
