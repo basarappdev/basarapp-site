@@ -137,22 +137,6 @@ function render(zorla) {
   // 4) WhatsApp kanalı
   if (safeUrl(ayar.waKanal)) h += `<div class="card"><h2>Duyurular</h2><p>Ders saatleri, yeni kamplar ve çözümlü PDF duyuruları WhatsApp kanalımızda.</p><a class="btn wa" href="${esc(safeUrl(ayar.waKanal))}" target="_blank" rel="noopener">WhatsApp kanalına katıl</a></div>`;
 
-  // 5) Gelecek kamplar
-  h += `<div class="card"><h2>Yeni kamplardan haberdar ol</h2>`;
-  if (haber && !st.duzenle) {
-    h += `<div class="done"><b>✓</b><div>Listedesin: ${esc((haber.kamplar || []).join(", "))}<br><span style="font-weight:500">Kamp açılınca ${esc(haber.tel)} numarasına haber verilecek.</span></div></div>
-          <button class="btn ghost" id="bDuzenle" style="margin-top:10px">Değiştir</button>`;
-  } else {
-    h += `<p>Hangi kamplar açılırsa katılmak istersin? Birden fazla seçebilirsin.</p>
-      <div class="chips" id="kamplar">${(ayar.kamplar || []).map(x => `<button class="chip" data-v="${esc(x)}" aria-pressed="${st.kamplar.has(x)}">${esc(x)}</button>`).join("")}</div>
-      <label>Haber verilecek numara</label>
-      <div class="seg" id="kimin"><button data-v="ogrenci" aria-pressed="${st.kimin === "ogrenci"}">Benim numaram</button><button data-v="veli" aria-pressed="${st.kimin === "veli"}">Velimin numarası</button></div>
-      <input type="tel" id="tel" inputmode="tel" placeholder="05xx xxx xx xx" style="margin-top:8px" value="${esc(st.tel || "")}">
-      <label class="ck"><input type="checkbox" id="izin" ${st.izinCk ? "checked" : ""}>Tunç Kurt Matematik'in yeni ders ve kamp duyurularını bu numaraya WhatsApp veya SMS ile almayı kabul ediyorum. İstediğim zaman “artık gönderme” yazarak vazgeçebilirim.</label>
-      <button class="btn" id="bHaber">Bana haber verin</button><div class="err" id="eHaber"></div>`;
-  }
-  h += `</div>`;
-
   // 6) Geri bildirim + Başar kodu
   if (seans && geriAcikMi()) {
     h += `<div class="card"><h2>Dersi nasıl buldun?</h2>`;
@@ -178,9 +162,9 @@ function render(zorla) {
   h += `<a class="btn lime" href="https://basarapp.com/indir" target="_blank" rel="noopener">Başar!'ı indir</a></div>`;
 
   // 8) Hocaya mesaj (her zaman açık)
-  h += `<div class="card"><h2>Tunç Hoca'ya mesaj bırak</h2><p>Soru, istek ya da aklındaki herhangi bir şey. Mesajını yalnız Tunç Hoca görür.</p>
+  h += `<div class="card"><h2>Ders hakkında fikrin</h2><p>Dersle ilgili düşüncen, önerin ya da sorun varsa yaz. Yalnız Tunç Hoca görür.</p>
     ${st.mesajOk ? `<div class="done" style="margin-bottom:10px"><b>✓</b><div>Mesajın iletildi. İstersen bir tane daha yazabilirsin.</div></div>` : ""}
-    <textarea id="mesaj" maxlength="1000" placeholder="Mesajını yaz…">${esc(st.mesaj || "")}</textarea>
+    <textarea id="mesaj" maxlength="1000" placeholder="Fikrini yaz…">${esc(st.mesaj || "")}</textarea>
     <button class="btn" id="bMesaj" style="margin-top:10px">Gönder</button><div class="err" id="eMesaj"></div></div>`;
   $("app").innerHTML = h;
 }
