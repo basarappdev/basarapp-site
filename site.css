@@ -160,7 +160,8 @@ figcaption { font-size: 13.5px; color: var(--ink2); text-align: center; }
 .ekranlar figure, .kartlar figure { margin: 0; }
 .ekranlar img { display: block; width: 100%; height: auto; border-radius: 16px; border: 5px solid #05090d; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
 .ekranlar figcaption { margin-top: 8px; text-align: center; font: 13px var(--pix); color: var(--ink2); }
-.evler { margin: 18px 0 8px; overflow-x: auto; }
+.kart .yazi { min-width: 0; } /* 25 Ara: telefonda evler şeridi yazıyı sağa taşırıyordu */
+.evler { margin: 18px 0 8px; overflow-x: auto; max-width: 100%; }
 .evler img { display: block; width: 100%; min-width: 640px; height: auto; image-rendering: pixelated; }
 .kartlar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 18px; }
 .kartlar img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--cizgi); box-shadow: 0 12px 30px rgba(0,0,0,.35); }
@@ -192,3 +193,9 @@ figcaption { font-size: 13.5px; color: var(--ink2); text-align: center; }
 /* 1.0.6 (Tunç: "alt satıra düşen orantısız şeyler"): başlıklar dengeli kırılır, paragraflarda son satırda tek kelime kalmaz */
 h1, h2, h3, .etiket { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }
+
+/* 25 Ara: Apple'ın resmî App Store rozeti (değiştirilmeden; çevresinde yüksekliğin dörtte biri boşluk) */
+.rozet { display: inline-flex; align-items: center; padding: 0; line-height: 0; border-radius: 9px; }
+.rozet img { display: block; height: 50px; width: auto; }
+.rozet:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.indir { align-items: center; gap: 14px; }
