@@ -150,11 +150,11 @@ function yoklama() {
   const zarfli = o => s.gun === "cmt" ? o.gun !== "paz" : o.gun === "paz";
   const gel = liste.filter(o => kayit[o.k]?.geldi), zarf = liste.filter(o => kayit[o.k]?.zarf);
   const disari = Object.keys(kayit).filter(k => !liste.some(o => o.k === k)).map(k => ogr.find(o => o.k === k)).filter(Boolean);
-  h += `<div class="big"><div><b>${gel.length}/${liste.length}</b><span>geldi</span></div><div><b>${zarf.length}/${liste.filter(zarfli).length}</b><span>zarfa koydum dedi</span></div><div><b>${liste.length - gel.length}</b><span>henüz yok</span></div></div>`;
+  h += `<div class="big"><div><b>${gel.length}/${liste.length}</b><span>geldi</span></div><div><b>${zarf.length}/${liste.filter(zarfli).length}</b><span>ücret zarfta</span></div><div><b>${liste.length - gel.length}</b><span>henüz yok</span></div></div>`;
   const sirali = [...liste, ...disari].sort((a, b) => { const ga = kayit[a.k]?.geldi?.toMillis?.() || 9e15, gb = kayit[b.k]?.geldi?.toMillis?.() || 9e15; return ga - gb || trSort(a.ad, b.ad); });
   h += `<div class="card">${sirali.map(o => { const r = kayit[o.k];
     return `<div class="row"><div><div class="nm">${esc(o.ad)}</div><div class="meta">${GUN[o.gun] || ""}${r?.geldi ? " · giriş " + saat(r.geldi) : ""}${r?.zarf ? " · zarf " + saat(r.zarfZaman) : ""}</div></div>
-      <div style="display:flex;gap:6px;align-items:center">${r?.zarf ? `<span class="tag z">Zarf ✓</span>` : ""}${r?.geldi ? `<span class="tag ok">Geldi</span>` : `<button class="btn ghost sm" data-elle="${esc(o.k)}">Geldi işaretle</button>`}</div></div>`; }).join("")}</div>`;
+      <div style="display:flex;gap:6px;align-items:center">${zarfli(o) ? (r?.zarf ? `<button class="btn ghost sm" data-zarf="${esc(o.k)}" data-on="1" title="Geri almak için dokun"><span class="tag z">Ücret ✓</span></button>` : `<button class="btn ghost sm" data-zarf="${esc(o.k)}">Ücret alındı</button>`) : ""}${r?.geldi ? `<span class="tag ok">Geldi</span>` : `<button class="btn ghost sm" data-elle="${esc(o.k)}">Geldi işaretle</button>`}</div></div>`; }).join("")}</div>`;
   return h;
 }
 
@@ -220,6 +220,9 @@ $("icerik").addEventListener("click", async e => {
   const ref = doc(db, "ayar", "site");
   try {
     if (b.closest("#seansSec")) { await setDoc(ref, { seans: b.dataset.v }, { merge: true }); toast(b.dataset.v === "kapali" ? "Ders kapatıldı" : b.dataset.v ? "Ders açıldı" : "Otomatik: ders günü kendiliğinden açılır"); }
+    else if (b.dataset.zarf) { const ac = !b.dataset.on; const p = doc(db, "seans", aktifSid(), "kayit", b.dataset.zarf);
+      await setDoc(p, ac ? { zarf: true, zarfZaman: serverTimestamp(), zarfElle: true } : { zarf: false }, { merge: true });
+      toast(ac ? "Ücret alındı olarak işaretlendi" : "Ücret işareti kaldırıldı"); }
     else if (b.dataset.elle) await setDoc(doc(db, "seans", aktifSid(), "kayit", b.dataset.elle), { geldi: serverTimestamp(), zarf: false, elle: true });
     else if (b.id === "pEkle") { const ad = $("pAd").value.trim(), url = $("pUrl").value.trim();
       if (!ad || !/^https:\/\//.test(url)) return toast("Ad ve https:// ile başlayan link gerekli");
