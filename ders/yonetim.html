@@ -139,7 +139,7 @@ const saatTR = () => +new Date().toLocaleTimeString("en-GB", { timeZone: "Europe
 // Ders açık mı: Tunç elle seçtiyse o; "kapali" ise kapalı; boşsa bugünün tarihli dersi kendiliğinden açılır
 const aktifSid = () => ayar?.seans === "kapali" ? "" : (ayar?.seans || ((ayar?.seanslar || []).some(s => s.id === bugunTR()) ? bugunTR() : ""));
 const otomatik = () => !ayar?.seans && !!aktifSid();
-const geriAcikMi = () => !!(ayar?.geriAcik || (otomatik() && saatTR() >= 1730));
+const geriAcikMi = () => !!(ayar?.geriAcik || (otomatik() && saatTR() >= 1900));
 function seansObj() { return (ayar.seanslar || []).find(s => s.id === aktifSid()); }
 
 function yoklama() {
@@ -198,7 +198,7 @@ function csv() {
 function geriCiz() {
   const s = seansObj(); const ad = k => ogr.find(o => o.k === k)?.ad || "?";
   const sn = (ayar.seanslar || []).map(x => ({ ...x, g: geri.filter(g => g.seans === x.id) }));
-  return `<div class="card"><label class="sw"><input type="checkbox" id="geriAc" ${ayar.geriAcik ? "checked" : ""}>Geri bildirim öğrencilere açık</label><p class="meta">Otomatik modda ders günü 17:30\'da kendiliğinden açılır; istersen daha önce aç.</p></div>` +
+  return `<div class="card"><label class="sw"><input type="checkbox" id="geriAc" ${ayar.geriAcik ? "checked" : ""}>Geri bildirim öğrencilere açık</label><p class="meta">Otomatik modda ders günü 19:00\'da kendiliğinden açılır; istersen daha önce aç.</p></div>` +
     sn.map(x => { const ort = x.g.length ? (x.g.reduce((t, g) => t + g.puan, 0) / x.g.length).toFixed(1) : "–";
       return `<div class="card"><h2>${esc(x.ad)} · ortalama ${ort} ⭐ (${x.g.length} kişi)</h2>${x.g.map(g => `<div class="row"><div><div class="nm">${"⭐".repeat(g.puan)} ${esc(ad(g.k))}</div>${g.yorum ? `<div>${esc(g.yorum)}</div>` : ""}<div class="meta">Paylaşım: ${{ adla: "adıyla olur", adsiz: "adsız olur", hayir: "paylaşılmasın" }[g.izin] || ""}</div></div></div>`).join("")}</div>`; }).join("");
 }

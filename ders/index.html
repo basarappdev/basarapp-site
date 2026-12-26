@@ -98,7 +98,7 @@ const saatTR = () => +new Date().toLocaleTimeString("en-GB", { timeZone: "Europe
 // Ders açık mı: Tunç elle seçtiyse o; "kapali" ise kapalı; boşsa bugünün tarihli dersi kendiliğinden açılır
 const aktifSid = () => ayar?.seans === "kapali" ? "" : (ayar?.seans || ((ayar?.seanslar || []).some(s => s.id === bugunTR()) ? bugunTR() : ""));
 const otomatik = () => !ayar?.seans && !!aktifSid();
-const geriAcikMi = () => !!(ayar?.geriAcik || (otomatik() && saatTR() >= 1730));
+const geriAcikMi = () => !!(ayar?.geriAcik || (otomatik() && saatTR() >= 1900));
 function render(zorla) {
   if (!ogr || !ayar) return;
   const a = document.activeElement;
