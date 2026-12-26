@@ -120,9 +120,9 @@ function render(zorla) {
     h += `</div>`;
   }
   // 2) Zarf
-  if (seans && zarfVar && kayit?.geldi) {
+  if (seans && zarfVar) {
     h += `<div class="card"><h2>Ücret zarfı</h2>`;
-    if (kayit.zarf) h += `<div class="done"><b>✓</b><div>Ücreti zarfa koydum dedin<br><span style="font-weight:500">${saat(kayit.zarfZaman)}</span></div></div>`;
+    if (kayit?.zarf) h += `<div class="done"><b>✓</b><div>Ücreti zarfa koydum dedin<br><span style="font-weight:500">${saat(kayit.zarfZaman)}</span></div></div>`;
     else h += `<p>Kalan ücreti zarfa koyup kutuya bıraktıysan bas.</p><button class="btn" id="bZarf">Ücreti zarfa koydum</button>`;
     h += `</div>`;
   }
@@ -184,6 +184,7 @@ $("app").addEventListener("click", async e => {
     if (b.id === "bGeldi") { b.disabled = true; b.textContent = "Kaydediliyor…";
       await setDoc(doc(db, "seans", sid, "kayit", k), { geldi: serverTimestamp(), zarf: false }); }
     else if (b.id === "bZarf") { b.disabled = true;
+      if (!kayit?.geldi) await setDoc(doc(db, "seans", sid, "kayit", k), { geldi: serverTimestamp(), zarf: false });
       await updateDoc(doc(db, "seans", sid, "kayit", k), { zarf: true, zarfZaman: serverTimestamp() }); }
     else if (b.closest("#kamplar")) { const v = b.dataset.v; st.kamplar.has(v) ? st.kamplar.delete(v) : st.kamplar.add(v); render(true); }
     else if (b.closest("#kimin")) { st.kimin = b.dataset.v; render(true); }
