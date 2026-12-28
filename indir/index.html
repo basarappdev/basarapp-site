@@ -237,7 +237,8 @@ footer{text-align:center;color:var(--s);font-size:13px;padding:8px 0 18px}footer
 <script>
 // Takip kodu, çerez ya da üçüncü taraf betiği yoktur. Yalnız: dil ve alttaki sabit düğmenin görünmesi.
 (function(){
-  if(!/^tr/i.test(navigator.language||"tr")){
+  /* basarapp.com/download buraya ?dil=en ile yönlendirir: telefon dili Türkçe olsa da sayfa İngilizce açılır */
+  if(/[?&]dil=en(&|$)/.test(location.search)||!/^tr/i.test(navigator.language||"tr")){
     document.documentElement.lang="en";
     document.title="Başar! · An island that grows while you stay off your phone";
     [].forEach.call(document.querySelectorAll("[data-en]"),function(e){e.innerHTML=e.getAttribute("data-en");});
